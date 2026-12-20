@@ -75,7 +75,13 @@ function startGame() {
     multiplier += 0.05;
     multiplierDisplay.textContent = multiplier.toFixed(2) + "x";
     rocket.style.transform =
-      "translate(" + Math.min(multiplier * 12, 120) + "px, -15px)";
+const maxX = rocket.parentElement.clientWidth - rocket.offsetWidth - 20;
+const distance = multiplier - 1;
+const x = Math.min(distance * 65, maxX);
+const y = -Math.min(distance * 35, 135);
+
+  `translate(${x}px, ${y}px) rotate(35deg)`;
+
 
     if (multiplier >= crashPoint) {
       finishRound(false);
