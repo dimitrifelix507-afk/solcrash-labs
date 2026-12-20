@@ -4,56 +4,80 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080d1b">
   <title>SOLCRASH LABS</title>
   <link rel="stylesheet" href="style.css">
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <script src="app.js" defer></script>
 </head>
+
 <body>
+  <main class="app">
 
-  <header class="topbar">
-    <div class="logo">SOL<span>CRASH</span></div>
-    <div class="status">● DEMO MODE</div>
-  </header>
+    <header class="header">
+      <div class="logo">SOL<span>CRASH</span></div>
+      <div class="version">LABS V4</div>
+    </header>
 
-  <main>
     <section class="balance-card">
       <p>YOUR DEMO BALANCE</p>
-      <h2 id="balance">1,000.00</h2>
-      <small>Virtual coins only</small>
+      <h2><span id="balance">1000.00</span> <small>COINS</small></h2>
     </section>
 
     <section class="game-card">
-      <div class="game-title">CRASH ARENA</div>
-      <div id="multiplier">1.00x</div>
-      <div id="game-message">READY TO LAUNCH?</div>
-<div class="game-line">
-  <div id="rocket">
-    <span id="rocketTrail"></span>
-    🚀
-  </div>
 
-  <div id="crashExplosion">💥</div>
-</div>
-      <div class="controls">
-        <label for="bet">DEMO BET AMOUNT</label>
-        <input id="bet" type="number" min="1" value="10">
-        <button id="play">START DEMO</button>
-        <button id="cashout" disabled>CASH OUT</button>
+      <div class="game-top">
+        <span>LIVE DEMO ROUND</span>
+        <span class="live-dot">● LIVE</span>
       </div>
+
+      <div id="multiplier">1.00x</div>
+
+      <div class="game-line">
+
+        <div class="grid-glow"></div>
+
+        <div id="rocket">
+          <span id="rocketTrail"></span>
+          🚀
+        </div>
+
+        <div id="crashExplosion">💥</div>
+
+      </div>
+
+      <div id="game-message">READY FOR TAKEOFF?</div>
+
+    </section>
+
+    <section class="control-card">
+
+      <label for="bet">DEMO BET AMOUNT</label>
+
+      <input
+        type="number"
+        id="bet"
+        value="50"
+        min="1"
+        step="1"
+      >
+
+      <div class="buttons">
+        <button id="play">🚀 START DEMO</button>
+        <button id="cashout" disabled>💰 CASH OUT</button>
+      </div>
+
     </section>
 
     <section class="history-card">
-      <h3>RECENT ROUNDS</h3>
+      <h3>ROUND HISTORY</h3>
       <div id="history">No rounds played yet.</div>
     </section>
+
+    <footer>
+      SOLCRASH LABS · VIRTUAL COINS ONLY
+    </footer>
+
   </main>
 
-  <footer>
-    SOLCRASH LABS © 2026
-    <p>Entertainment simulation • No real money</p>
-  </footer>
-
+  <script src="app.js"></script>
 </body>
 </html>
