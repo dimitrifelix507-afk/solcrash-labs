@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d1b">
+  <title>SOLCRASH LABS</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="logo">SOL<span>CRASH</span></div>
+    <div class="status">● DEMO MODE</div>
+  </header>
+
+  <main>
+    <section class="balance-card">
+      <p>YOUR DEMO BALANCE</p>
+      <h2 id="balance">1,000.00</h2>
+      <small>Virtual coins only</small>
+    </section>
+
+    <section class="game-card">
+      <div class="game-title">CRASH ARENA</div>
+      <div id="multiplier">1.00x</div>
+      <div id="game-message">READY TO LAUNCH?</div>
+
+      <div class="game-line">
+        <div id="rocket">🚀</div>
+      </div>
+
+      <div class="controls">
+        <label for="bet">DEMO BET AMOUNT</label>
+        <input id="bet" type="number" min="1" value="10">
+        <button id="play">START DEMO</button>
+        <button id="cashout" disabled>CASH OUT</button>
+      </div>
+    </section>
+
+    <section class="history-card">
+      <h3>RECENT ROUNDS</h3>
+      <div id="history">No rounds played yet.</div>
+    </section>
+  </main>
+
+  <footer>
+    SOLCRASH LABS © 2026
+    <p>Entertainment simulation • No real money</p>
+  </footer>
+
+</body>
+</html>
