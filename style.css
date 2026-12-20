@@ -232,3 +232,41 @@ footer {
 .game-line {
   box-shadow: inset 0 0 25px rgba(0, 229, 255, 0.12);
 }
+
+#rocket {
+  position: absolute;
+  display: inline-block;
+  white-space: nowrap;
+  isolation: isolate;
+}
+
+#rocketTrail {
+  position: absolute;
+  width: 90px;
+  height: 14px;
+  top: 50%;
+  right: 32px;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #008cff,
+    #00e5ff
+  );
+  filter: blur(7px);
+  opacity: 1;
+  z-index: -1;
+  animation: trailGlow 0.3s infinite alternate;
+}
+
+@keyframes trailGlow {
+  from {
+    opacity: 0.5;
+    filter: blur(5px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(10px);
+  }
+}
