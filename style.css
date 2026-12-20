@@ -123,16 +123,11 @@ body {
   position: absolute;
   left: 15px;
   bottom: 15px;
-
   display: inline-block;
   white-space: nowrap;
-
   font-size: 42px;
   z-index: 2;
-
   isolation: isolate;
-
-
   transition: transform 0.15s linear;
 }
 
