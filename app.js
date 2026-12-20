@@ -26,55 +26,17 @@ function resetRocket() {
   rocket.classList.remove("flying");
 }
 
-function showExplosion() {
-  const gameLine = rocket.parentElement;
-  const rocketRect = rocket.getBoundingClientRect();
-  const lineRect = gameLine.getBoundingClientRect();
-
-  const explosionX =
-    rocketRect.left - lineRect.left + rocketRect.width / 2;
-
-  const explosionY =
-    rocketRect.top - lineRect.top + rocketRect.height / 2;
-
-  crashExplosion.style.left = explosionX + "px";
-  crashExplosion.style.top = explosionY + "px";
-
-  crashExplosion.classList.remove("explode");
-
-  void crashExplosion.offsetWidth;
-
-  crashExplosion.classList.add("explode");
-
-  gameLine.classList.remove("crashing");
-
-  void gameLine.offsetWidth;
-
-  gameLine.classList.add("crashing");
-
-  setTimeout(() => {
-    gameLine.classList.remove("crashing");
-  }, 500);
-
-  setTimeout(() => {
-    resetRocket();
-  }, 750);
-}
-
 function finishRound(won) {
   if (!running) return;
 
   clearInterval(timer);
   running = false;
 
-  rocket.classList.remove("flying");
-
   playButton.disabled = false;
   cashoutButton.disabled = true;
 
   if (won) {
     const payout = bet * multiplier;
-
     balance += payout;
 
     messageDisplay.textContent =
@@ -86,7 +48,26 @@ function finishRound(won) {
     messageDisplay.textContent =
       "💥 CRASHED AT " + multiplier.toFixed(2) + "x";
 
-    showExplosion();
+    rocket.classList.remove("flying");
+
+    // Trigger the explosion animation
+    crashExplosion.classList.remove("explode");
+    void crashExplosion.offsetWidth;
+    crashExplosion.classList.add("explode");
+
+    // Shake the game area
+    const gameLine = rocket.parentElement;
+    gameLine.classList.remove("crashing");
+    void gameLine.offsetWidth;
+    gameLine.classList.add("crashing");
+
+    setTimeout(() => {
+      gameLine.classList.remove("crashing");
+    }, 550);
+
+    setTimeout(() => {
+      resetRocket();
+    }, 1200);
   }
 
   updateBalance();
@@ -104,7 +85,6 @@ function finishRound(won) {
 
   historyDisplay.textContent =
     "Round " + round + ": " + result + "\n" + previous;
-
 }
 
 function startGame() {
@@ -112,60 +92,43 @@ function startGame() {
 
   bet = Number(betInput.value);
 
-  if (
-    !Number.isFinite(bet) ||
-    bet <= 0 ||
-    bet > balance
-  ) {
+  if (!Number.isFinite(bet) || bet <= 0 || bet > balance) {
     messageDisplay.textContent = "ENTER A VALID DEMO BET.";
     return;
   }
 
   balance -= bet;
-
   updateBalance();
 
   multiplier = 1;
-
   crashPoint = 1.2 + Math.random() * 4;
 
   multiplierDisplay.textContent = "1.00x";
-
   messageDisplay.textContent = "🚀 ROCKET LAUNCHED!";
 
   resetRocket();
-
   crashExplosion.classList.remove("explode");
 
-  rocket.style.willChange = "transform";
-
   running = true;
-
   rocket.classList.add("flying");
 
   playButton.disabled = true;
   cashoutButton.disabled = false;
 
   timer = setInterval(() => {
-
     if (!running) return;
 
-    multiplier =
-      Math.round((multiplier + 0.05) * 100) / 100;
-
-    multiplierDisplay.textContent =
-      multiplier.toFixed(2) + "x";
+    multiplier = Math.round((multiplier + 0.05) * 100) / 100;
+    multiplierDisplay.textContent = multiplier.toFixed(2) + "x";
 
     const distance = multiplier - 1;
 
     const maxX = Math.max(
       0,
-      rocket.parentElement.clientWidth -
-      rocket.offsetWidth - 30
+      rocket.parentElement.clientWidth - rocket.offsetWidth - 30
     );
 
     const x = Math.min(distance * 55, maxX);
-
     const y = -Math.min(distance * 30, 135);
 
     rocket.style.transform =
@@ -174,18 +137,15 @@ function startGame() {
     if (multiplier >= crashPoint) {
       finishRound(false);
     }
-
   }, 200);
 }
 
 function cashOut() {
   if (!running) return;
-
   finishRound(true);
 }
 
 playButton.addEventListener("click", startGame);
-
 cashoutButton.addEventListener("click", cashOut);
 
 updateBalance();
