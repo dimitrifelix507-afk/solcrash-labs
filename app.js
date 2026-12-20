@@ -2,7 +2,7 @@
 const balanceDisplay = document.getElementById("balance");
 const multiplierDisplay = document.getElementById("multiplier");
 const messageDisplay = document.getElementById("game-message");
-const rocket = document.getElementById("rocket");
+const rocket = document.getElementById("rocket");const crashExplosion = document.getElementById("crashExplosion");
 const betInput = document.getElementById("bet");
 const playButton = document.getElementById("play");
 const cashoutButton = document.getElementById("cashout");
@@ -24,7 +24,17 @@ function finishRound(won) {
   if (!running) return;
 
   clearInterval(timer);
-  running = false;
+  running = false;if (!won) {
+  crashExplosion.classList.remove("explode");
+  void crashExplosion.offsetWidth;
+  crashExplosion.classList.add("explode");
+
+  rocket.parentElement.classList.add("crashing");
+
+  setTimeout(() => {
+    rocket.parentElement.classList.remove("crashing");
+  }, 500);
+  }
 rocket.classList.remove("flying");
   playButton.disabled = false;
   cashoutButton.disabled = true;
