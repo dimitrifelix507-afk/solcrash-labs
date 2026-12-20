@@ -78,7 +78,8 @@ const maxX = rocket.parentElement.clientWidth - rocket.offsetWidth - 20;
 const distance = multiplier - 1;
 const x = Math.min(distance * 65, maxX);
 const y = -Math.min(distance * 35, 135);
-
+rocket.style.transform =
+  `translate(${x}px, ${y}px) rotate(35deg)`;
   `translate(${x}px, ${y}px) rotate(35deg)`;
 
 
