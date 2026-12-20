@@ -73,8 +73,7 @@ function startGame() {
 
   timer = setInterval(() => {
     multiplier += 0.05;
-    multiplierDisplay.textContent = multiplier.toFixed(2) + "x";
-    rocket.style.transform =
+    multiplierDisplay.textContent = multiplier.toFixed(2) + "x";l
 const maxX = rocket.parentElement.clientWidth - rocket.offsetWidth - 20;
 const distance = multiplier - 1;
 const x = Math.min(distance * 65, maxX);
