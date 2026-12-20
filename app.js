@@ -74,10 +74,12 @@ function startGame() {
   timer = setInterval(() => {
     multiplier += 0.05;
     multiplierDisplay.textContent = multiplier.toFixed(2) + "x";l
-const maxX = rocket.parentElement.clientWidth - rocket.offsetWidth - 20;
 const distance = multiplier - 1;
-const x = Math.min(distance * 65, maxX);
-const y = -Math.min(distance * 35, 135);
+const x = Math.min(distance * 45, 220);
+const y = -Math.min(distance * 30, 135);
+
+rocket.style.transform =
+  `translate(${x}px, ${y}px) rotate(35deg)`;
 rocket.style.transform =
   `translate(${x}px, ${y}px) rotate(35deg)`;
   `translate(${x}px, ${y}px) rotate(35deg)`;
