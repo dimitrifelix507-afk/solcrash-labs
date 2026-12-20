@@ -11,8 +11,8 @@ const historyDisplay = document.getElementById("history");
 let balance = 1000;
 let multiplier = 1;
 let bet = 0;
+let crashPoint = 0;
 let running = false;
-let cashedOut = false;
 let timer = null;
 let round = 0;
 
@@ -21,29 +21,42 @@ function updateBalance() {
 }
 
 function finishRound(won) {
+  if (!running) return;
+
   clearInterval(timer);
   running = false;
+
   playButton.disabled = false;
   cashoutButton.disabled = true;
 
   if (won) {
-    const winnings = bet * multiplier;
-    balance += winnings;
+    const payout = bet * multiplier;
+    balance += payout;
+
     messageDisplay.textContent =
-      "DEMO WIN: +" + winnings.toFixed(2);
+      "DEMO WIN: +" + payout.toFixed(2);
   } else {
-    messageDisplay.textContent = "CRASHED! DEMO BET LOST.";
+    messageDisplay.textContent =
+      "CRASHED AT " + multiplier.toFixed(2) + "x";
   }
 
   updateBalance();
 
   round++;
-  historyDisplay.textContent =
-    "Round " + round + ": " +
-    (won ? multiplier.toFixed(2) + "x — WIN" : "CRASH — LOSS") +
-    " | " + historyDisplay.textContent;
 
-  rocket.textContent = "🚀";
+  const result = won
+    ? multiplier.toFixed(2) + "x — WIN"
+    : multiplier.toFixed(2) + "x — CRASH";
+
+  const previous = historyDisplay.textContent ===
+    "No rounds played yet."
+    ? ""
+    : historyDisplay.textContent + "\n";
+
+  historyDisplay.textContent =
+    "Round " + round + ": " + result + "\n" + previous;
+
+  rocket.style.transform = "translate(0px, 0px)";
 }
 
 function startGame() {
@@ -60,31 +73,38 @@ function startGame() {
   updateBalance();
 
   multiplier = 1;
+  crashPoint = 1.2 + Math.random() * 4;
+
+  multiplierDisplay.textContent = "1.00x";
+  messageDisplay.textContent = "ROCKET LAUNCHED!";
+
+  rocket.style.transform = "translate(0px, 0px)";
+  rocket.style.willChange = "transform";
+
   running = true;
-  cashedOut = false;
 
   playButton.disabled = true;
   cashoutButton.disabled = false;
 
-  messageDisplay.textContent = "ROCKET LAUNCHED!";
-  rocket.textContent = "🚀";
-
-  const crashPoint = 1.2 + Math.random() * 4;
-
   timer = setInterval(() => {
-    multiplier += 0.05;
-    multiplierDisplay.textContent = multiplier.toFixed(2) + "x";l
-const distance = multiplier - 1;
-const x = Math.min(distance * 45, 220);
-const y = -Math.min(distance * 30, 135);
+    if (!running) return;
 
-rocket.style.transform =console.log("Rocket position:", x, y);
-console.log("Rocket element:", rocket);
-  `translate(${x}px, ${y}px) rotate(35deg)`;
-rocket.style.transform =
-  `translate(${x}px, ${y}px) rotate(35deg)`;
-  `translate(${x}px, ${y}px) rotate(35deg)`;
+    multiplier = Math.round((multiplier + 0.05) * 100) / 100;
 
+    multiplierDisplay.textContent =
+      multiplier.toFixed(2) + "x";
+
+    const distance = multiplier - 1;
+    const maxX = Math.max(
+      0,
+      rocket.parentElement.clientWidth - rocket.offsetWidth - 30
+    );
+
+    const x = Math.min(distance * 55, maxX);
+    const y = -Math.min(distance * 30, 135);
+
+    rocket.style.transform =
+      `translate(${x}px, ${y}px) rotate(35deg)`;
 
     if (multiplier >= crashPoint) {
       finishRound(false);
@@ -93,9 +113,7 @@ rocket.style.transform =
 }
 
 function cashOut() {
-  if (!running || cashedOut) return;
-
-  cashedOut = true;
+  if (!running) return;
   finishRound(true);
 }
 
