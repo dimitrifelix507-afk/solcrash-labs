@@ -132,10 +132,6 @@ body {
 
   isolation: isolate;
 
-  filter:
-    drop-shadow(0 0 8px #00e5ff)
-    drop-shadow(0 0 18px #00e5ff)
-    drop-shadow(0 0 30px #008cff);
 
   transition: transform 0.15s linear;
 }
