@@ -87,11 +87,17 @@ body {
   margin-bottom: 25px;
 }
 
+
 #rocket {
+  position: absolute;
+  left: 15px;
+  bottom: 15px;
   font-size: 45px;
+  display: inline-block;
+  white-space: nowrap;
+  z-index: 2;
   transition: transform 0.2s;
 }
-
 .controls label {
   display: block;
   color: #91a4c2;
