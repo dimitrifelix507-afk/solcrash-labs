@@ -1,165 +1,160 @@
 
-/* =====================================
-   SOLCRASH LABS V3
-   FUTURISTIC ROCKET EDITION
-===================================== */
-
 * {
   box-sizing: border-box;
 }
 
 body {
   margin: 0;
-  padding: 20px;
-  background: #080d1b;
-  color: #ffffff;
+  padding: 20px 14px;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top, #10264c, #050914 55%, #02040a);
+  color: white;
   font-family: Arial, sans-serif;
 }
 
-/* TOP BAR */
+.app {
+  width: 100%;
+  max-width: 480px;
+  margin: auto;
+}
 
-.topbar {
+.header {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  margin-bottom: 35px;
+  justify-content: space-between;
+  margin-bottom: 22px;
 }
 
 .logo {
-  font-size: 23px;
-  font-weight: bold;
-  letter-spacing: 2px;
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: 1px;
 }
 
 .logo span {
-  color: #00e5ff;
+  color: #00d9ff;
 }
 
-.status {
-  color: #00ff9d;
+.version {
+  border: 1px solid #008cff;
+  color: #00d9ff;
+  padding: 7px 12px;
+  border-radius: 20px;
   font-size: 11px;
+  letter-spacing: 2px;
 }
-
-/* CARDS */
 
 .balance-card,
 .game-card,
+.control-card,
 .history-card {
-  background: #111a2e;
-  border: 1px solid #263650;
-  border-radius: 18px;
-  padding: 22px;
-  margin-bottom: 20px;
+  background: linear-gradient(145deg, #111e34, #080f1e);
+  border: 1px solid #1d3558;
+  border-radius: 17px;
+  padding: 18px;
+  margin-bottom: 16px;
+  box-shadow: 0 8px 25px #0005;
 }
 
-.game-card {
-  box-shadow: 0 0 25px rgba(0, 229, 255, 0.08);
+.balance-card {
+  text-align: center;
 }
 
 .balance-card p {
-  color: #91a4c2;
-  font-size: 12px;
+  color: #8197b7;
+  font-size: 11px;
+  letter-spacing: 2px;
 }
 
 .balance-card h2 {
+  font-size: 29px;
+  margin: 8px 0;
   color: #00e5ff;
-  font-size: 32px;
-  margin: 10px 0;
 }
 
 .balance-card small {
-  color: #91a4c2;
+  font-size: 11px;
+  color: #8499b8;
 }
 
-/* GAME DISPLAY */
+.game-top {
+  display: flex;
+  justify-content: space-between;
+  color: #91a5c2;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
 
-.game-title {
-  text-align: center;
-  color: #91a4c2;
-  letter-spacing: 3px;
+.live-dot {
+  color: #00ff9d;
 }
 
 #multiplier {
   text-align: center;
-  font-size: 55px;
-  font-weight: bold;
-  color: #00ff9d;
-  margin-top: 30px;
-  text-shadow: 0 0 20px rgba(0, 255, 157, 0.35);
+  font-size: 53px;
+  font-weight: 900;
+  color: #00e5ff;
+  margin: 18px 0;
+  text-shadow: 0 0 20px #00bfff80;
 }
-
-#game-message {
-  text-align: center;
-  color: #91a4c2;
-  margin: 15px;
-}
-
-/* FLIGHT AREA */
 
 .game-line {
   position: relative;
   width: 100%;
   height: 190px;
   overflow: hidden;
-  border-radius: 14px;
-  margin-bottom: 25px;
-  background-color: #091426;
-
+  border-radius: 12px;
+  border: 1px solid #1c3b60;
+  background-color: #071326;
   background-image:
-    linear-gradient(#1c3550 1px, transparent 1px),
-    linear-gradient(90deg, #1c3550 1px, transparent 1px);
-
-  background-size: 30px 30px;
-
-  border-bottom: 1px solid #263650;
-
-  box-shadow: inset 0 0 25px rgba(0, 229, 255, 0.12);
+    linear-gradient(#16406a55 1px, transparent 1px),
+    linear-gradient(90deg, #16406a55 1px, transparent 1px);
+  background-size: 25px 25px;
 }
 
-/* ROCKET */
+.grid-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at bottom left,
+    #006aff30,
+    transparent 65%
+  );
+  pointer-events: none;
+}
 
 #rocket {
   position: absolute;
   left: 15px;
   bottom: 15px;
+  font-size: 42px;
   display: inline-block;
   white-space: nowrap;
-  font-size: 42px;
   z-index: 2;
-  transition: transform 0.15s linear;
+  transition: transform 0.2s linear;
 }
-
-/* ROCKET EXHAUST */
 
 #rocketTrail {
   position: absolute;
-
-  /* Behind the rocket */
   right: 75%;
   top: 50%;
-
   width: 85px;
   height: 12px;
-
-  transform: translateY(-50%);
-
+  transform: translateY(-50%) rotate(35deg);
+  transform-origin: right center;
   border-radius: 50%;
-
   background: linear-gradient(
     90deg,
     transparent,
     #0066ff,
     #00e5ff
   );
-
   filter: blur(6px);
-
   opacity: 0;
   pointer-events: none;
   z-index: -1;
 }
-
-/* TRAIL ONLY WHILE FLYING */
 
 #rocket.flying #rocketTrail {
   opacity: 1;
@@ -168,113 +163,14 @@ body {
 
 @keyframes trailGlow {
   from {
-    opacity: 0.45;
+    opacity: 0.4;
     filter: blur(5px);
   }
-
   to {
     opacity: 1;
-    filter: blur(9px);
+    filter: blur(10px);
   }
 }
-
-/* CONTROLS */
-
-.controls label {
-  display: block;
-  color: #91a4c2;
-  font-size: 12px;
-  margin-bottom: 10px;
-}
-
-input {
-  width: 100%;
-  padding: 15px;
-  background: #080d1b;
-  border: 1px solid #263650;
-  border-radius: 10px;
-  color: white;
-  font-size: 18px;
-  margin-bottom: 15px;
-}
-
-/* BUTTONS */
-
-button {
-  width: 100%;
-  padding: 16px;
-  border: none;
-  border-radius: 10px;
-  font-size: 15px;
-  font-weight: bold;
-  cursor: pointer;
-  margin-bottom: 10px;
-}
-
-#play {
-  background: #00e5ff;
-  color: #080d1b;
-}
-
-#cashout {
-  background: #00ff9d;
-  color: #080d1b;
-}
-
-button:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-}
-
-#play:active,
-#cashout:active {
-  transform: scale(0.97);
-}
-
-/* HISTORY */
-
-.history-card h3 {
-  color: #91a4c2;
-  font-size: 13px;
-}
-
-#history {
-  color: #00e5ff;
-  font-size: 14px;
-}
-
-/* FOOTER */
-
-footer {
-  text-align: center;
-  color: #91a4c2;
-  font-size: 11px;
-  padding: 20px;
-}
-
-/* MOBILE */
-
-@media (max-width: 480px) {
-  body {
-    padding: 14px;
-  }
-
-  .balance-card,
-  .game-card,
-  .history-card {
-    padding: 17px;
-  }
-
-  #multiplier {
-    font-size: 48px;
-  }
-
-  .logo {
-    font-size: 19px;
-  }
-}
-
-/* SOLCRASH LABS V4 - CRASH EXPLOSION */
 
 #crashExplosion {
   position: absolute;
@@ -315,9 +211,104 @@ footer {
 }
 
 @keyframes crashShake {
-  0%, 100% { transform: translateX(0); }
-  20% { transform: translateX(-8px); }
-  40% { transform: translateX(8px); }
-  60% { transform: translateX(-6px); }
-  80% { transform: translateX(6px); }
+  0%, 100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-8px);
+  }
+  40% {
+    transform: translateX(8px);
+  }
+  60% {
+    transform: translateX(-6px);
+  }
+  80% {
+    transform: translateX(6px);
+  }
+}
+
+#game-message {
+  text-align: center;
+  margin-top: 17px;
+  color: #00d9ff;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  min-height: 16px;
+}
+
+.control-card label {
+  display: block;
+  font-size: 11px;
+  color: #8fa5c5;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+#bet {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #254a70;
+  border-radius: 10px;
+  outline: none;
+  background: #050d1b;
+  color: white;
+  font-size: 18px;
+  margin-bottom: 15px;
+}
+
+.buttons {
+  display: flex;
+  gap: 10px;
+}
+
+button {
+  flex: 1;
+  padding: 15px 8px;
+  border: none;
+  border-radius: 10px;
+  font-weight: 900;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+#play {
+  color: #00111c;
+  background: linear-gradient(135deg, #00e5ff, #008cff);
+  box-shadow: 0 0 15px #008cff55;
+}
+
+#cashout {
+  color: white;
+  background: linear-gradient(135deg, #00b878, #007e56);
+}
+
+button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.history-card h3 {
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #00d9ff;
+  margin-top: 0;
+}
+
+#history {
+  color: #a9bad2;
+  font-size: 12px;
+  line-height: 2;
+  white-space: pre-line;
+  max-height: 150px;
+  overflow-y: auto;
+}
+
+footer {
+  text-align: center;
+  color: #526782;
+  font-size: 9px;
+  letter-spacing: 2px;
+  padding: 15px 0;
 }
