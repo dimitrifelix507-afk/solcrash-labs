@@ -25,7 +25,7 @@ function finishRound(won) {
 
   clearInterval(timer);
   running = false;
-
+rocket.classList.remove("flying");
   playButton.disabled = false;
   cashoutButton.disabled = true;
 
@@ -82,7 +82,7 @@ function startGame() {
   rocket.style.willChange = "transform";
 
   running = true;
-
+rocket.classList.add("flying");
   playButton.disabled = true;
   cashoutButton.disabled = false;
 
