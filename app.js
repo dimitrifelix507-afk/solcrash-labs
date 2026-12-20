@@ -78,7 +78,8 @@ const distance = multiplier - 1;
 const x = Math.min(distance * 45, 220);
 const y = -Math.min(distance * 30, 135);
 
-rocket.style.transform =
+rocket.style.transform =console.log("Rocket position:", x, y);
+console.log("Rocket element:", rocket);
   `translate(${x}px, ${y}px) rotate(35deg)`;
 rocket.style.transform =
   `translate(${x}px, ${y}px) rotate(35deg)`;
