@@ -19,32 +19,42 @@ let round = 0;
 
 let audioContext = null;
 
-// SOUND ENGINE
-function unlockAudio() {
-  if (!audioContext) {
-    const AudioContextClass =
-      window.AudioContext || window.webkitAudioContext;
+// AUDIO ENGINE
+async function unlockAudio() {
+  try {
+    if (!audioContext) {
+      const AudioClass =
+        window.AudioContext || window.webkitAudioContext;
 
-    if (!AudioContextClass) return;
+      if (!AudioClass) {
+        messageDisplay.textContent = "AUDIO NOT SUPPORTED";
+        return false;
+      }
 
-    audioContext = new AudioContextClass();
-  }
+      audioContext = new AudioClass();
+    }
 
-  if (audioContext.state === "suspended") {
-    audioContext.resume();
+    if (audioContext.state !== "running") {
+      await audioContext.resume();
+    }
+
+    return audioContext.state === "running";
+  } catch (error) {
+    console.error("Audio error:", error);
+    return false;
   }
 }
 
-function playTone(frequency, endFrequency, duration, volume, type) {
-  if (!audioContext) return;
+function tone(startFrequency, endFrequency, duration, volume, type) {
+  if (!audioContext || audioContext.state !== "running") return;
 
   const oscillator = audioContext.createOscillator();
   const gain = audioContext.createGain();
 
   const now = audioContext.currentTime;
 
-  oscillator.type = type || "sine";
-  oscillator.frequency.setValueAtTime(frequency, now);
+  oscillator.type = type;
+  oscillator.frequency.setValueAtTime(startFrequency, now);
   oscillator.frequency.exponentialRampToValueAtTime(
     Math.max(1, endFrequency),
     now + duration
@@ -63,43 +73,42 @@ function playTone(frequency, endFrequency, duration, volume, type) {
   oscillator.stop(now + duration);
 }
 
-function playLaunchSound() {
-  unlockAudio();
-
-  playTone(180, 700, 0.65, 0.16, "sawtooth");
-}
-
-function playCashoutSound() {
-  unlockAudio();
-
-  playTone(520, 780, 0.18, 0.13, "sine");
+function launchSound() {
+  tone(100, 650, 0.7, 0.35, "sawtooth");
 
   setTimeout(() => {
-    playTone(780, 1100, 0.3, 0.12, "sine");
-  }, 130);
+    tone(400, 850, 0.3, 0.2, "sine");
+  }, 150);
 }
 
-function playCrashSound() {
-  unlockAudio();
+function cashoutSound() {
+  tone(500, 750, 0.2, 0.35, "sine");
 
-  if (!audioContext) return;
+  setTimeout(() => {
+    tone(750, 1100, 0.35, 0.3, "sine");
+  }, 150);
+}
 
-  const now = audioContext.currentTime;
+function crashSound() {
+  tone(180, 35, 0.8, 0.5, "sawtooth");
 
-  // Deep crash impact
-  playTone(150, 35, 0.65, 0.3, "sawtooth");
+  setTimeout(() => {
+    tone(100, 25, 0.6, 0.4, "square");
+  }, 80);
 
   // Explosion noise
-  const bufferSize = audioContext.sampleRate * 0.65;
+  if (!audioContext || audioContext.state !== "running") return;
+
+  const length = Math.floor(audioContext.sampleRate * 0.8);
   const buffer = audioContext.createBuffer(
     1,
-    bufferSize,
+    length,
     audioContext.sampleRate
   );
 
   const data = buffer.getChannelData(0);
 
-  for (let i = 0; i < bufferSize; i++) {
+  for (let i = 0; i < length; i++) {
     data[i] = Math.random() * 2 - 1;
   }
 
@@ -108,23 +117,24 @@ function playCrashSound() {
   const gain = audioContext.createGain();
 
   noise.buffer = buffer;
-
   filter.type = "lowpass";
-  filter.frequency.setValueAtTime(1400, now);
-  filter.frequency.exponentialRampToValueAtTime(100, now + 0.65);
+  filter.frequency.value = 1200;
 
-  gain.gain.setValueAtTime(0.32, now);
-  gain.gain.exponentialRampToValueAtTime(0.001, now + 0.65);
+  gain.gain.setValueAtTime(0.5, audioContext.currentTime);
+  gain.gain.exponentialRampToValueAtTime(
+    0.001,
+    audioContext.currentTime + 0.8
+  );
 
   noise.connect(filter);
   filter.connect(gain);
   gain.connect(audioContext.destination);
 
-  noise.start(now);
-  noise.stop(now + 0.65);
+  noise.start();
+  noise.stop(audioContext.currentTime + 0.8);
 }
 
-// GAME FUNCTIONS
+// GAME ENGINE
 function updateBalance() {
   balanceDisplay.textContent = balance.toFixed(2);
 }
@@ -145,21 +155,19 @@ function finishRound(won) {
 
   if (won) {
     const payout = bet * multiplier;
-
     balance += payout;
 
     messageDisplay.textContent =
       "DEMO WIN: +" + payout.toFixed(2) + " COINS";
 
-    playCashoutSound();
-
+    cashoutSound();
     resetRocket();
 
   } else {
     messageDisplay.textContent =
       "💥 CRASHED AT " + multiplier.toFixed(2) + "x";
 
-    playCrashSound();
+    crashSound();
 
     rocket.classList.remove("flying");
 
@@ -199,10 +207,10 @@ function finishRound(won) {
     "Round " + round + ": " + result + "\n" + previous;
 }
 
-function startGame() {
+async function startGame() {
   if (running) return;
 
-  unlockAudio();
+  await unlockAudio();
 
   bet = Number(betInput.value);
 
@@ -223,7 +231,7 @@ function startGame() {
   resetRocket();
   crashExplosion.classList.remove("explode");
 
-  playLaunchSound();
+  launchSound();
 
   running = true;
   rocket.classList.add("flying");
@@ -257,13 +265,13 @@ function startGame() {
     if (multiplier >= crashPoint) {
       finishRound(false);
     }
-
   }, 200);
 }
 
-function cashOut() {
+async function cashOut() {
   if (!running) return;
 
+  await unlockAudio();
   finishRound(true);
 }
 
