@@ -274,7 +274,27 @@ async function cashOut() {
   await unlockAudio();
   finishRound(true);
 }
+// TEMPORARY AUDIO TEST
+document.body.addEventListener("click", function testSound() {
+  const AudioClass = window.AudioContext || window.webkitAudioContext;
+  const testAudio = new AudioClass();
 
+  testAudio.resume().then(() => {
+    const oscillator = testAudio.createOscillator();
+    const volume = testAudio.createGain();
+
+    oscillator.type = "sine";
+    oscillator.frequency.value = 880;
+
+    volume.gain.value = 0.5;
+
+    oscillator.connect(volume);
+    volume.connect(testAudio.destination);
+
+    oscillator.start();
+    oscillator.stop(testAudio.currentTime + 0.5);
+  });
+}, { once: true });
 playButton.addEventListener("click", startGame);
 cashoutButton.addEventListener("click", cashOut);
 
