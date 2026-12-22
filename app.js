@@ -9,6 +9,11 @@ const cashoutButton = document.getElementById("cashout");
 const historyDisplay = document.getElementById("history");
 const crashExplosion = document.getElementById("crashExplosion");
 
+const winCelebration = document.getElementById("winCelebration");
+const winMultiplier = document.getElementById("winMultiplier");
+const winPayout = document.getElementById("winPayout");
+const roundCount = document.getElementById("round-count");
+
 let balance = 1000;
 let multiplier = 1;
 let bet = 0;
@@ -16,20 +21,17 @@ let crashPoint = 0;
 let running = false;
 let timer = null;
 let round = 0;
-
 let audioContext = null;
 
 // AUDIO ENGINE
+
 async function unlockAudio() {
   try {
     if (!audioContext) {
       const AudioClass =
         window.AudioContext || window.webkitAudioContext;
 
-      if (!AudioClass) {
-        messageDisplay.textContent = "AUDIO NOT SUPPORTED";
-        return false;
-      }
+      if (!AudioClass) return false;
 
       audioContext = new AudioClass();
     }
@@ -50,11 +52,11 @@ function tone(startFrequency, endFrequency, duration, volume, type) {
 
   const oscillator = audioContext.createOscillator();
   const gain = audioContext.createGain();
-
   const now = audioContext.currentTime;
 
-  oscillator.type = type;
+  oscillator.type = type || "sine";
   oscillator.frequency.setValueAtTime(startFrequency, now);
+
   oscillator.frequency.exponentialRampToValueAtTime(
     Math.max(1, endFrequency),
     now + duration
@@ -82,11 +84,19 @@ function launchSound() {
 }
 
 function cashoutSound() {
-  tone(500, 750, 0.2, 0.35, "sine");
+  tone(523, 523, 0.35, 0.45, "triangle");
 
   setTimeout(() => {
-    tone(750, 1100, 0.35, 0.3, "sine");
-  }, 150);
+    tone(659, 659, 0.35, 0.45, "triangle");
+  }, 160);
+
+  setTimeout(() => {
+    tone(784, 784, 0.65, 0.5, "triangle");
+  }, 320);
+
+  setTimeout(() => {
+    tone(1047, 1047, 0.75, 0.4, "sine");
+  }, 500);
 }
 
 function crashSound() {
@@ -96,7 +106,6 @@ function crashSound() {
     tone(100, 25, 0.6, 0.4, "square");
   }, 80);
 
-  // Explosion noise
   if (!audioContext || audioContext.state !== "running") return;
 
   const length = Math.floor(audioContext.sampleRate * 0.8);
@@ -134,7 +143,20 @@ function crashSound() {
   noise.stop(audioContext.currentTime + 0.8);
 }
 
-// GAME ENGINE
+// BIG WIN SOUND
+
+function bigWinSound() {
+  const notes = [523, 659, 784, 1047, 1318];
+
+  notes.forEach((note, index) => {
+    setTimeout(() => {
+      tone(note, note, 0.45, 0.4, "triangle");
+    }, index * 130);
+  });
+}
+
+// GAME FUNCTIONS
+
 function updateBalance() {
   balanceDisplay.textContent = balance.toFixed(2);
 }
@@ -142,6 +164,51 @@ function updateBalance() {
 function resetRocket() {
   rocket.style.transform = "translate(0px, 0px)";
   rocket.classList.remove("flying");
+}
+
+function addHistory(won, payout) {
+  const entry = document.createElement("div");
+
+  entry.className = won
+    ? "history-entry win"
+    : "history-entry crash";
+
+  const left = document.createElement("span");
+  const right = document.createElement("span");
+
+  left.textContent = "ROUND " + round;
+
+  right.className = "history-result";
+
+  right.textContent = won
+    ? multiplier.toFixed(2) + "x  + " + payout.toFixed(2)
+    : multiplier.toFixed(2) + "x  CRASH";
+
+  entry.appendChild(left);
+  entry.appendChild(right);
+
+  historyDisplay.prepend(entry);
+
+  while (historyDisplay.children.length > 20) {
+    historyDisplay.removeChild(historyDisplay.lastElementChild);
+  }
+
+  roundCount.textContent = round + " ROUNDS";
+}
+
+function showBigWin(payout) {
+  winMultiplier.textContent = multiplier.toFixed(2) + "x";
+  winPayout.textContent = "+" + payout.toFixed(2) + " COINS";
+
+  winCelebration.classList.remove("show");
+  void winCelebration.offsetWidth;
+  winCelebration.classList.add("show");
+
+  bigWinSound();
+
+  setTimeout(() => {
+    winCelebration.classList.remove("show");
+  }, 2800);
 }
 
 function finishRound(won) {
@@ -153,15 +220,22 @@ function finishRound(won) {
   playButton.disabled = false;
   cashoutButton.disabled = true;
 
+  let payout = 0;
+
   if (won) {
-    const payout = bet * multiplier;
+    payout = bet * multiplier;
     balance += payout;
 
     messageDisplay.textContent =
       "DEMO WIN: +" + payout.toFixed(2) + " COINS";
 
-    cashoutSound();
     resetRocket();
+
+    if (multiplier >= 5) {
+      showBigWin(payout);
+    } else {
+      cashoutSound();
+    }
 
   } else {
     messageDisplay.textContent =
@@ -193,18 +267,7 @@ function finishRound(won) {
   updateBalance();
 
   round++;
-
-  const result = won
-    ? multiplier.toFixed(2) + "x — WIN"
-    : multiplier.toFixed(2) + "x — CRASH";
-
-  const previous =
-    historyDisplay.textContent === "No rounds played yet."
-      ? ""
-      : historyDisplay.textContent + "\n";
-
-  historyDisplay.textContent =
-    "Round " + round + ": " + result + "\n" + previous;
+  addHistory(won, payout);
 }
 
 async function startGame() {
@@ -212,9 +275,15 @@ async function startGame() {
 
   await unlockAudio();
 
+  winCelebration.classList.remove("show");
+
   bet = Number(betInput.value);
 
-  if (!Number.isFinite(bet) || bet <= 0 || bet > balance) {
+  if (
+    !Number.isFinite(bet) ||
+    bet <= 0 ||
+    bet > balance
+  ) {
     messageDisplay.textContent = "ENTER A VALID DEMO BET.";
     return;
   }
@@ -274,27 +343,7 @@ async function cashOut() {
   await unlockAudio();
   finishRound(true);
 }
-// TEMPORARY AUDIO TEST
-document.body.addEventListener("click", function testSound() {
-  const AudioClass = window.AudioContext || window.webkitAudioContext;
-  const testAudio = new AudioClass();
 
-  testAudio.resume().then(() => {
-    const oscillator = testAudio.createOscillator();
-    const volume = testAudio.createGain();
-
-    oscillator.type = "sine";
-    oscillator.frequency.value = 880;
-
-    volume.gain.value = 0.5;
-
-    oscillator.connect(volume);
-    volume.connect(testAudio.destination);
-
-    oscillator.start();
-    oscillator.stop(testAudio.currentTime + 0.5);
-  });
-}, { once: true });
 playButton.addEventListener("click", startGame);
 cashoutButton.addEventListener("click", cashOut);
 
