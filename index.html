@@ -13,7 +13,7 @@
 
     <header class="header">
       <div class="logo">SOL<span>CRASH</span></div>
-      <div class="version">LABS V4</div>
+      <div class="version">LABS V6</div>
     </header>
 
     <section class="balance-card">
@@ -31,12 +31,10 @@
 
       <div class="game-line">
         <div class="grid-glow"></div>
-
         <div id="rocket">
           <span id="rocketTrail"></span>
           🚀
         </div>
-
         <div id="crashExplosion">💥</div>
       </div>
 
@@ -54,9 +52,24 @@
     </section>
 
     <section class="history-card">
-      <h3>ROUND HISTORY</h3>
-      <div id="history">No rounds played yet.</div>
+      <div class="history-heading">
+        <h3>ROUND HISTORY</h3>
+        <span id="round-count">0 ROUNDS</span>
+      </div>
+      <div id="history">
+        <div class="empty-history">No rounds played yet.</div>
+      </div>
     </section>
+
+    <div id="winCelebration">
+      <div class="win-content">
+        <div class="win-stars">✨ 🏆 ✨</div>
+        <div class="win-title">BIG WIN!</div>
+        <div id="winMultiplier">5.00x</div>
+        <div id="winPayout">+250.00 COINS</div>
+        <div class="win-subtitle">LEGENDARY TAKEOFF!</div>
+      </div>
+    </div>
 
     <footer>SOLCRASH LABS · VIRTUAL COINS ONLY</footer>
 
